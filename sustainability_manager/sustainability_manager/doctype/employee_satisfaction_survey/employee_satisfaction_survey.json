@@ -1,0 +1,231 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "location",
+  "company",
+  "col_break_1",
+  "survey_period",
+  "from_date",
+  "to_date",
+  "survey_method",
+  "participation_section",
+  "total_employees_eligible",
+  "total_surveyed",
+  "col_break_2",
+  "response_rate",
+  "results_section",
+  "thermal_comfort_pct",
+  "acoustic_pct",
+  "col_break_3",
+  "visual_comfort_pct",
+  "iaq_pct",
+  "col_break_4",
+  "lighting_pct",
+  "overall_pct",
+  "calculated_section",
+  "satisfied_pct",
+  "points_achieved",
+  "col_break_5",
+  "meets_threshold",
+  "threshold_note",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "ESS-.YYYY.-",
+   "default": "ESS-.YYYY.-"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Sustainability Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "fetch_from": "location.company"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "survey_period",
+   "fieldtype": "Data",
+   "label": "Survey Period",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "e.g. 2025, Q1-2025"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date"
+  },
+  {
+   "fieldname": "survey_method",
+   "fieldtype": "Select",
+   "label": "Survey Method",
+   "options": "Online Form\nPaper\nInterview\nMixed"
+  },
+  {
+   "fieldname": "participation_section",
+   "fieldtype": "Section Break",
+   "label": "Participation"
+  },
+  {
+   "fieldname": "total_employees_eligible",
+   "fieldtype": "Int",
+   "label": "Total Employees Eligible"
+  },
+  {
+   "fieldname": "total_surveyed",
+   "fieldtype": "Int",
+   "label": "Total Surveyed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "response_rate",
+   "fieldtype": "Percent",
+   "label": "Response Rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "results_section",
+   "fieldtype": "Section Break",
+   "label": "Results by Category (% Satisfied)"
+  },
+  {
+   "fieldname": "thermal_comfort_pct",
+   "fieldtype": "Percent",
+   "label": "Thermal Comfort"
+  },
+  {
+   "fieldname": "acoustic_pct",
+   "fieldtype": "Percent",
+   "label": "Acoustic Quality"
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visual_comfort_pct",
+   "fieldtype": "Percent",
+   "label": "Visual Comfort / Lighting"
+  },
+  {
+   "fieldname": "iaq_pct",
+   "fieldtype": "Percent",
+   "label": "Indoor Air Quality"
+  },
+  {
+   "fieldname": "col_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lighting_pct",
+   "fieldtype": "Percent",
+   "label": "Overall Lighting"
+  },
+  {
+   "fieldname": "overall_pct",
+   "fieldtype": "Percent",
+   "label": "Overall Satisfaction"
+  },
+  {
+   "fieldname": "calculated_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated Result"
+  },
+  {
+   "fieldname": "satisfied_pct",
+   "fieldtype": "Percent",
+   "label": "Average Satisfaction Across Categories",
+   "read_only": 1
+  },
+  {
+   "fieldname": "points_achieved",
+   "fieldtype": "Float",
+   "label": "Points Achieved",
+   "read_only": 1,
+   "description": "1 point if average satisfaction \u2265 70%"
+  },
+  {
+   "fieldname": "col_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meets_threshold",
+   "fieldtype": "Check",
+   "label": "Meets 70% Threshold",
+   "read_only": 1
+  },
+  {
+   "fieldname": "threshold_note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Employee Satisfaction Survey",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1, "delete": 1, "email": 1, "print": 1,
+   "read": 1, "report": 1, "role": "System Manager",
+   "share": 1, "submit": 1, "cancel": 1, "amend": 1, "write": 1
+  },
+  {
+   "create": 1, "delete": 0, "email": 1, "print": 1,
+   "read": 1, "report": 1, "role": "Sustainability Manager",
+   "share": 1, "submit": 1, "cancel": 1, "amend": 1, "write": 1
+  }
+ ],
+ "sort_field": "survey_period",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

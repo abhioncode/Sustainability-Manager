@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "location",
+  "company",
+  "col_break_1",
+  "from_date",
+  "to_date",
+  "amended_from",
+  "meter_section",
+  "energy_source",
+  "meter_id",
+  "col_break_2",
+  "is_sub_metered",
+  "invoice_reference",
+  "consumption_section",
+  "consumption",
+  "unit",
+  "col_break_3",
+  "consumption_kwh",
+  "cost",
+  "renewable_section",
+  "renewable_percentage",
+  "renewable_kwh",
+  "col_break_4",
+  "green_power_contract",
+  "demand_response_event",
+  "calculated_section",
+  "eui_contribution",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EC-.YYYY.-.MM.-",
+   "default": "EC-.YYYY.-.MM.-"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Sustainability Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Energy Consumption",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "meter_section",
+   "fieldtype": "Section Break",
+   "label": "Source & Meter"
+  },
+  {
+   "fieldname": "energy_source",
+   "fieldtype": "Select",
+   "label": "Energy Source",
+   "options": "Electricity - Grid\nElectricity - Renewable (On-Site Solar)\nElectricity - Renewable (Wind)\nElectricity - Renewable (Other)\nNatural Gas\nDiesel\nFuel Oil\nPropane\nDistrict Heating\nDistrict Cooling\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "meter_id",
+   "fieldtype": "Data",
+   "label": "Meter ID / Account Number"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_sub_metered",
+   "fieldtype": "Check",
+   "label": "Sub-Metered (Advanced Metering)"
+  },
+  {
+   "fieldname": "invoice_reference",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "description": "Link to ERPNext Purchase Invoice for this bill"
+  },
+  {
+   "fieldname": "consumption_section",
+   "fieldtype": "Section Break",
+   "label": "Consumption"
+  },
+  {
+   "fieldname": "consumption",
+   "fieldtype": "Float",
+   "label": "Consumption",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "kWh\nMWh\nGJ\nMMBtu\nm\u00b3 (gas)\nL (fuel)\nkg (fuel)",
+   "default": "kWh",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consumption_kwh",
+   "fieldtype": "Float",
+   "label": "Consumption (kWh equivalent)",
+   "read_only": 1,
+   "description": "Normalized to kWh for LEED calculations"
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "currency"
+  },
+  {
+   "fieldname": "renewable_section",
+   "fieldtype": "Section Break",
+   "label": "Renewable Energy (EA Credits)"
+  },
+  {
+   "fieldname": "renewable_percentage",
+   "fieldtype": "Float",
+   "label": "Renewable Energy %",
+   "description": "% of this consumption from renewable sources",
+   "default": "0"
+  },
+  {
+   "fieldname": "renewable_kwh",
+   "fieldtype": "Float",
+   "label": "Renewable kWh",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "green_power_contract",
+   "fieldtype": "Check",
+   "label": "Covered by Green Power Contract / REC"
+  },
+  {
+   "fieldname": "demand_response_event",
+   "fieldtype": "Check",
+   "label": "Includes Demand Response Event Data"
+  },
+  {
+   "fieldname": "calculated_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated Metrics"
+  },
+  {
+   "fieldname": "eui_contribution",
+   "fieldtype": "Float",
+   "label": "EUI Contribution (kWh/m\u00b2)",
+   "read_only": 1,
+   "description": "This record's contribution to Energy Use Intensity"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Energy Consumption",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sustainability Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "from_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

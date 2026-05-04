@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "location",
+  "company",
+  "col_break_1",
+  "from_date",
+  "to_date",
+  "amended_from",
+  "waste_section",
+  "waste_type",
+  "disposition",
+  "col_break_2",
+  "vendor_hauler",
+  "purchase_order_reference",
+  "quantity_section",
+  "quantity",
+  "unit",
+  "col_break_3",
+  "quantity_kg",
+  "is_diverted",
+  "calculated_section",
+  "diversion_rate",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "WM-.YYYY.-.MM.-",
+   "default": "WM-.YYYY.-.MM.-"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Sustainability Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Waste Management",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "waste_section",
+   "fieldtype": "Section Break",
+   "label": "Waste Classification"
+  },
+  {
+   "fieldname": "waste_type",
+   "fieldtype": "Select",
+   "label": "Waste Type",
+   "options": "Mixed Solid Waste\nPaper / Cardboard\nPlastics\nGlass\nMetals\nOrganic / Food Waste\nElectronic Waste (E-Waste)\nHazardous Waste\nConstruction & Demolition Debris\nLamps / Fluorescents\nBatteries\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "disposition",
+   "fieldtype": "Select",
+   "label": "Disposition",
+   "options": "Landfill\nRecycled\nComposted\nIncinerated (Energy Recovery)\nDonated / Reused\nHazardous Disposal\nE-Waste Recycling",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vendor_hauler",
+   "fieldtype": "Data",
+   "label": "Vendor / Hauler"
+  },
+  {
+   "fieldname": "purchase_order_reference",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order",
+   "description": "Link to ERPNext Purchase Order for hauling/disposal service"
+  },
+  {
+   "fieldname": "quantity_section",
+   "fieldtype": "Section Break",
+   "label": "Quantity"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "kg\ntonne\nlbs\nL",
+   "default": "kg",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "quantity_kg",
+   "fieldtype": "Float",
+   "label": "Quantity (kg equivalent)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "is_diverted",
+   "fieldtype": "Check",
+   "label": "Diverted from Landfill",
+   "read_only": 1,
+   "description": "Auto-set based on disposition"
+  },
+  {
+   "fieldname": "calculated_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated Metrics"
+  },
+  {
+   "fieldname": "diversion_rate",
+   "fieldtype": "Percent",
+   "label": "Diversion Rate (this record)",
+   "read_only": 1,
+   "description": "100% if diverted, 0% if landfill"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Waste Management",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sustainability Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "from_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

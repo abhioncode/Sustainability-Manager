@@ -1,25 +1,28 @@
 app_name = "sustainability_manager"
 app_title = "Sustainability Manager"
 app_publisher = "Abhishek Shah"
-app_description = "Track LEED sustainability metrics"
+app_description = "Track LEED 5.0 EBOM sustainability metrics"
 app_email = "admin@sustainability.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext", "hrms"]
+
+fixtures = [
+	{"doctype": "Workspace", "filters": [["Workspace", "module", "=", "Sustainability Manager"]]},
+]
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "sustainability_manager",
-# 		"logo": "/assets/sustainability_manager/logo.png",
-# 		"title": "Sustainability Manager",
-# 		"route": "/sustainability_manager",
-# 		"has_permission": "sustainability_manager.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "sustainability_manager",
+		"logo": "/assets/sustainability_manager/images/sustainability-logo.svg",
+		"title": "Sustainability Manager",
+		"route": "/app/sustainability-scorecard",
+	}
+]
 
 # Includes in <head>
 # ------------------

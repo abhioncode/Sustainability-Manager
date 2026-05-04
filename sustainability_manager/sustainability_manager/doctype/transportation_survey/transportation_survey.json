@@ -1,0 +1,262 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "location",
+  "col_break_1",
+  "company",
+  "survey_period",
+  "from_date",
+  "to_date",
+  "commute_section",
+  "primary_commute_mode",
+  "commute_distance_km",
+  "col_break_2",
+  "work_days_per_week",
+  "wfh_days_per_week",
+  "vehicle_section",
+  "fuel_type",
+  "vehicle_co2e_g_per_km",
+  "col_break_3",
+  "is_green_vehicle",
+  "is_carpool",
+  "carpool_occupants",
+  "calculated_section",
+  "annual_commute_km",
+  "annual_co2e_kg",
+  "col_break_4",
+  "commute_mode_category",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "TS-.YYYY.-",
+   "default": "TS-.YYYY.-"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Work Location",
+   "options": "Sustainability Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "survey_period",
+   "fieldtype": "Data",
+   "label": "Survey Period",
+   "description": "e.g., 2025, Q1-2025",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Survey From Date"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Survey To Date"
+  },
+  {
+   "fieldname": "commute_section",
+   "fieldtype": "Section Break",
+   "label": "Primary Commute Mode"
+  },
+  {
+   "fieldname": "primary_commute_mode",
+   "fieldtype": "Select",
+   "label": "Primary Commute Mode",
+   "options": "Private Car - Petrol/Diesel\nPrivate Car - Electric / Hybrid\nCarpool\nBus / Public Transit\nTrain / Metro / Rail\nCycling / Bicycle\nWalking\nMotorcycle\nWork From Home (Full Time)\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "commute_distance_km",
+   "fieldtype": "Float",
+   "label": "One-Way Commute Distance (km)",
+   "description": "Distance from home to workplace one way"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "work_days_per_week",
+   "fieldtype": "Float",
+   "label": "Days in Office per Week",
+   "default": "5"
+  },
+  {
+   "fieldname": "wfh_days_per_week",
+   "fieldtype": "Float",
+   "label": "Work From Home Days per Week",
+   "default": "0"
+  },
+  {
+   "fieldname": "vehicle_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Details (if applicable)"
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Select",
+   "label": "Fuel Type",
+   "options": "\nPetrol / Gasoline\nDiesel\nElectric (BEV)\nPlug-in Hybrid (PHEV)\nHybrid (HEV)\nCNG / LPG\nHydrogen",
+   "default": ""
+  },
+  {
+   "fieldname": "vehicle_co2e_g_per_km",
+   "fieldtype": "Float",
+   "label": "Vehicle CO\u2082e (g/km)",
+   "description": "Manufacturer-rated or measured CO2 equivalent per km"
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_green_vehicle",
+   "fieldtype": "Check",
+   "label": "Qualifies as Green Vehicle",
+   "read_only": 1,
+   "description": "Auto-calculated based on CO2e threshold in Settings"
+  },
+  {
+   "fieldname": "is_carpool",
+   "fieldtype": "Check",
+   "label": "Carpooling"
+  },
+  {
+   "fieldname": "carpool_occupants",
+   "fieldtype": "Int",
+   "label": "Number of Carpool Occupants",
+   "default": "1",
+   "depends_on": "eval:doc.is_carpool"
+  },
+  {
+   "fieldname": "calculated_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated Annual Metrics"
+  },
+  {
+   "fieldname": "annual_commute_km",
+   "fieldtype": "Float",
+   "label": "Annual Commute Distance (km)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "annual_co2e_kg",
+   "fieldtype": "Float",
+   "label": "Annual CO\u2082e Emissions (kg)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "commute_mode_category",
+   "fieldtype": "Select",
+   "label": "LEED Mode Category",
+   "options": "Single Occupancy Vehicle (SOV)\nAlternative Transportation\nZero Emission",
+   "read_only": 1,
+   "description": "Auto-classified for LEED LT scoring"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Transportation Survey",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sustainability Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 0,
+   "print": 0,
+   "read": 1,
+   "report": 0,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "survey_period",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

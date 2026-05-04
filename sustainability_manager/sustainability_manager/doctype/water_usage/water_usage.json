@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "location",
+  "company",
+  "col_break_1",
+  "from_date",
+  "to_date",
+  "amended_from",
+  "source_section",
+  "water_type",
+  "usage_category",
+  "col_break_2",
+  "meter_id",
+  "invoice_reference",
+  "consumption_section",
+  "consumption",
+  "unit",
+  "col_break_3",
+  "consumption_liters",
+  "cost",
+  "calculated_section",
+  "wui_contribution",
+  "notes_section",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "WU-.YYYY.-.MM.-",
+   "default": "WU-.YYYY.-.MM.-"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Link",
+   "label": "Location",
+   "options": "Sustainability Location",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Water Usage",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Water Source & Category"
+  },
+  {
+   "fieldname": "water_type",
+   "fieldtype": "Select",
+   "label": "Water Type",
+   "options": "Potable - Municipal\nPotable - Well/Groundwater\nReclaimed / Recycled\nRainwater Harvested\nAlternative Non-Potable",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "usage_category",
+   "fieldtype": "Select",
+   "label": "Usage Category",
+   "options": "Indoor - Plumbing / Fixtures\nIndoor - Process\nOutdoor - Irrigation\nCooling Tower\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meter_id",
+   "fieldtype": "Data",
+   "label": "Meter ID / Account Number"
+  },
+  {
+   "fieldname": "invoice_reference",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "description": "Link to ERPNext Purchase Invoice for this bill"
+  },
+  {
+   "fieldname": "consumption_section",
+   "fieldtype": "Section Break",
+   "label": "Consumption"
+  },
+  {
+   "fieldname": "consumption",
+   "fieldtype": "Float",
+   "label": "Consumption",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "L\nm\u00b3\nGal (US)\nGal (UK)",
+   "default": "L",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "consumption_liters",
+   "fieldtype": "Float",
+   "label": "Consumption (Liters equivalent)",
+   "read_only": 1,
+   "description": "Normalized to liters for LEED calculations"
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "currency"
+  },
+  {
+   "fieldname": "calculated_section",
+   "fieldtype": "Section Break",
+   "label": "Calculated Metrics"
+  },
+  {
+   "fieldname": "wui_contribution",
+   "fieldtype": "Float",
+   "label": "WUI Contribution (L/m\u00b2)",
+   "read_only": 1,
+   "description": "This record's contribution to Water Use Intensity"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Water Usage",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sustainability Manager",
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "from_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

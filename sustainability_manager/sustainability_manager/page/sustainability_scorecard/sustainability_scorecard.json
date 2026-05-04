@@ -1,0 +1,22 @@
+{
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "Page",
+ "icon": "fa fa-leaf",
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "sustainability-scorecard",
+ "owner": "Administrator",
+ "page_name": "sustainability-scorecard",
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sustainability Manager"
+  }
+ ],
+ "system_page": 0,
+ "title": "Sustainability Scorecard"
+}

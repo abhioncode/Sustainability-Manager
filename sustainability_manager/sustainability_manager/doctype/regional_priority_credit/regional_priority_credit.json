@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Other",
+ "engine": "InnoDB",
+ "field_order": [
+  "leed_category",
+  "credit_name",
+  "col_break_1",
+  "max_points",
+  "achieved",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "leed_category",
+   "fieldtype": "Select",
+   "label": "LEED Category",
+   "options": "LT - Location & Transportation\nSS - Sustainable Sites\nWE - Water Efficiency\nEA - Energy & Atmosphere\nMR - Materials & Resources\nIEQ - Indoor Environmental Quality",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "credit_name",
+   "fieldtype": "Data",
+   "label": "Credit Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_points",
+   "fieldtype": "Int",
+   "label": "Max Points",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "achieved",
+   "fieldtype": "Check",
+   "label": "Achieved",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "idx": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Regional Priority Credit",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

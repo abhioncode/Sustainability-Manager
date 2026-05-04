@@ -1,0 +1,247 @@
+{
+ "actions": [],
+ "creation": "2026-04-04 00:00:00",
+ "doctype": "DocType",
+ "document_type": "Single",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "default_company",
+  "default_location",
+  "reporting_year",
+  "baseline_year",
+  "col_break_1",
+  "leed_target_level",
+  "leed_version",
+  "certification_status",
+  "energy_section",
+  "baseline_eui",
+  "eui_unit",
+  "col_break_2",
+  "demand_response_enrolled",
+  "target_renewable_pct",
+  "water_section",
+  "baseline_wui",
+  "wui_unit",
+  "col_break_3",
+  "outdoor_irrigation_tracked",
+  "cooling_tower_tracked",
+  "waste_section",
+  "target_diversion_rate",
+  "col_break_4",
+  "waste_streams_tracked",
+  "transport_section",
+  "transport_survey_frequency",
+  "green_vehicle_threshold_co2",
+  "regional_section",
+  "region_name",
+  "regional_priority_credits"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_location",
+   "fieldtype": "Link",
+   "label": "Default Location",
+   "options": "Sustainability Location"
+  },
+  {
+   "fieldname": "reporting_year",
+   "fieldtype": "Int",
+   "label": "Reporting Year",
+   "reqd": 1,
+   "default": "2025"
+  },
+  {
+   "fieldname": "baseline_year",
+   "fieldtype": "Int",
+   "label": "Baseline Year",
+   "reqd": 1,
+   "default": "2019"
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leed_target_level",
+   "fieldtype": "Select",
+   "label": "LEED Target Certification",
+   "options": "Certified\nSilver\nGold\nPlatinum",
+   "default": "Gold"
+  },
+  {
+   "fieldname": "leed_version",
+   "fieldtype": "Select",
+   "label": "LEED Version",
+   "options": "LEED v4.1 EBOM\nLEED 5.0 EBOM",
+   "default": "LEED 5.0 EBOM"
+  },
+  {
+   "fieldname": "certification_status",
+   "fieldtype": "Select",
+   "label": "Current Certification Status",
+   "options": "Not Started\nIn Progress\nCertified\nSilver\nGold\nPlatinum",
+   "default": "Not Started"
+  },
+  {
+   "fieldname": "energy_section",
+   "fieldtype": "Section Break",
+   "label": "Energy & Atmosphere (EA)"
+  },
+  {
+   "fieldname": "baseline_eui",
+   "fieldtype": "Float",
+   "label": "Baseline Energy Use Intensity",
+   "description": "Baseline EUI from the baseline year"
+  },
+  {
+   "fieldname": "eui_unit",
+   "fieldtype": "Select",
+   "label": "EUI Unit",
+   "options": "kWh/m\u00b2/year\nkBtu/ft\u00b2/year\nGJ/m\u00b2/year",
+   "default": "kWh/m\u00b2/year"
+  },
+  {
+   "fieldname": "col_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "demand_response_enrolled",
+   "fieldtype": "Check",
+   "label": "Enrolled in Demand Response Program"
+  },
+  {
+   "fieldname": "target_renewable_pct",
+   "fieldtype": "Float",
+   "label": "Target Renewable Energy %",
+   "default": "50"
+  },
+  {
+   "fieldname": "water_section",
+   "fieldtype": "Section Break",
+   "label": "Water Efficiency (WE)"
+  },
+  {
+   "fieldname": "baseline_wui",
+   "fieldtype": "Float",
+   "label": "Baseline Water Use Intensity",
+   "description": "Baseline WUI from the baseline year"
+  },
+  {
+   "fieldname": "wui_unit",
+   "fieldtype": "Select",
+   "label": "WUI Unit",
+   "options": "L/m\u00b2/year\ngal/ft\u00b2/year",
+   "default": "L/m\u00b2/year"
+  },
+  {
+   "fieldname": "col_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outdoor_irrigation_tracked",
+   "fieldtype": "Check",
+   "label": "Track Outdoor/Irrigation Water Separately"
+  },
+  {
+   "fieldname": "cooling_tower_tracked",
+   "fieldtype": "Check",
+   "label": "Track Cooling Tower Water Separately"
+  },
+  {
+   "fieldname": "waste_section",
+   "fieldtype": "Section Break",
+   "label": "Materials & Resources (MR)"
+  },
+  {
+   "fieldname": "target_diversion_rate",
+   "fieldtype": "Float",
+   "label": "Target Waste Diversion Rate %",
+   "default": "75"
+  },
+  {
+   "fieldname": "col_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "waste_streams_tracked",
+   "fieldtype": "Data",
+   "label": "Waste Streams Tracked",
+   "description": "Comma-separated (e.g., Paper, Plastic, Glass, Compost)"
+  },
+  {
+   "fieldname": "transport_section",
+   "fieldtype": "Section Break",
+   "label": "Location & Transportation (LT)"
+  },
+  {
+   "fieldname": "transport_survey_frequency",
+   "fieldtype": "Select",
+   "label": "Survey Frequency",
+   "options": "Annual\nBi-Annual\nQuarterly",
+   "default": "Annual"
+  },
+  {
+   "fieldname": "green_vehicle_threshold_co2",
+   "fieldtype": "Float",
+   "label": "Green Vehicle CO\u2082e Threshold (g/km)",
+   "description": "Vehicles below this threshold qualify as green",
+   "default": "50"
+  },
+  {
+   "fieldname": "regional_section",
+   "fieldtype": "Section Break",
+   "label": "Regional Priority (RP)"
+  },
+  {
+   "fieldname": "region_name",
+   "fieldtype": "Data",
+   "label": "LEED Region Name",
+   "description": "Region as defined by USGBC for Regional Priority credits"
+  },
+  {
+   "fieldname": "regional_priority_credits",
+   "fieldtype": "Table",
+   "label": "Regional Priority Credits",
+   "options": "Regional Priority Credit"
+  }
+ ],
+ "idx": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-04-04 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Sustainability Manager",
+ "name": "Sustainability Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
