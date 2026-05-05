@@ -5,7 +5,7 @@ import frappe
 from frappe.model.document import Document
 
 
-class GhgEntry(Document):
+class GHGEntry(Document):
 
 	def before_save(self):
 		self._calc_co2e()

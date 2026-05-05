@@ -11,8 +11,6 @@
   "company",
   "col_break_1",
   "building_type",
-  "climate_zone",
-  "leed_registration_no",
   "building_section",
   "gross_floor_area",
   "gross_floor_area_unit",
@@ -29,7 +27,9 @@
   "leed_section",
   "certification_target",
   "certification_status",
+  "climate_zone",
   "col_break_4",
+  "leed_registration_no",
   "leed_registration_date",
   "leed_registration_expiry"
  ],
@@ -89,9 +89,9 @@
   {
    "fieldname": "gross_floor_area",
    "fieldtype": "Float",
-   "label": "Gross Floor Area",
+   "label": "Floor Area",
    "reqd": 1,
-   "description": "Total conditioned floor area"
+   "description": "Total conditioned (heated/cooled) floor area"
   },
   {
    "fieldname": "gross_floor_area_unit",
@@ -113,8 +113,8 @@
   {
    "fieldname": "full_time_equivalent",
    "fieldtype": "Float",
-   "label": "Full Time Equivalent (FTE)",
-   "description": "Number of full-time-equivalent occupants"
+   "label": "Full-Time Staff Equivalent",
+   "description": "Number of full-time-equivalent occupants. A part-timer at 50% counts as 0.5."
   },
   {
    "fieldname": "construction_year",
@@ -154,7 +154,8 @@
   {
    "fieldname": "leed_section",
    "fieldtype": "Section Break",
-   "label": "LEED Certification"
+   "label": "LEED Certification",
+   "collapsible": 1
   },
   {
    "fieldname": "certification_target",
@@ -187,7 +188,7 @@
  ],
  "idx": 0,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-05 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Sustainability Location",

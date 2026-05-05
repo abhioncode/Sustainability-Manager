@@ -4,6 +4,10 @@
 frappe.ui.form.on("Water Usage", {
 	refresh(frm) {
 		frm.trigger("toggle_categories");
+		window.sm.apply_settings_to_form(frm, {
+			source_field: "water_data_source",
+			source_doctype_field: "invoice_reference",
+		});
 	},
 
 	usage_category(frm) {
@@ -15,12 +19,12 @@ frappe.ui.form.on("Water Usage", {
 		const cat = frm.doc.usage_category || "";
 		if (cat === "Cooling Tower") {
 			frm.dashboard.set_headline_alert(
-				__("Cooling Tower data contributes to WE Credit: Cooling Tower Water Use (2 pts)")
+				__("Cooling Tower data contributes to WE Credit: Cooling Tower Water Use (2 pts)"),
 			);
 		} else if (cat === "Outdoor - Irrigation") {
 			frm.dashboard.set_headline_alert(
-				__("Irrigation data contributes to WE Credit: Outdoor Water Use Reduction (2 pts)")
+				__("Irrigation data contributes to WE Credit: Outdoor Water Use Reduction (2 pts)"),
 			);
 		}
-	}
+	},
 });

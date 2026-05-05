@@ -135,7 +135,9 @@
   {
    "fieldname": "vehicle_section",
    "fieldtype": "Section Break",
-   "label": "Vehicle Details (if applicable)"
+   "label": "Vehicle Details (if applicable)",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:!['Cycling / Bicycle','Walking','Bus / Public Transit','Train / Metro / Rail','Work From Home (Full Time)'].includes(doc.primary_commute_mode)"
   },
   {
    "fieldname": "fuel_type",
@@ -148,7 +150,7 @@
    "fieldname": "vehicle_co2e_g_per_km",
    "fieldtype": "Float",
    "label": "Vehicle CO\u2082e (g/km)",
-   "description": "Manufacturer-rated or measured CO2 equivalent per km"
+   "description": "Manufacturer-rated CO\u2082 per km. Leave blank to use defaults from fuel type."
   },
   {
    "fieldname": "col_break_3",
@@ -157,9 +159,9 @@
   {
    "fieldname": "is_green_vehicle",
    "fieldtype": "Check",
-   "label": "Qualifies as Green Vehicle",
+   "label": "Green vehicle",
    "read_only": 1,
-   "description": "Auto-calculated based on CO2e threshold in Settings"
+   "description": "Auto-set if vehicle's CO₂e is below the threshold in Settings"
   },
   {
    "fieldname": "is_carpool",
@@ -176,7 +178,8 @@
   {
    "fieldname": "calculated_section",
    "fieldtype": "Section Break",
-   "label": "Calculated Annual Metrics"
+   "label": "Annual Impact",
+   "collapsible": 1
   },
   {
    "fieldname": "annual_commute_km",
@@ -197,10 +200,11 @@
   {
    "fieldname": "commute_mode_category",
    "fieldtype": "Select",
-   "label": "LEED Mode Category",
+   "label": "Mode Category",
    "options": "Single Occupancy Vehicle (SOV)\nAlternative Transportation\nZero Emission",
    "read_only": 1,
-   "description": "Auto-classified for LEED LT scoring"
+   "description": "Auto-classified for LEED scoring",
+   "hidden": 1
   },
   {
    "fieldname": "notes_section",
@@ -215,7 +219,7 @@
  ],
  "idx": 0,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-05 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Transportation Survey",

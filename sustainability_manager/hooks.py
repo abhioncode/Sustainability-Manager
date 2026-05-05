@@ -10,9 +10,9 @@ app_license = "mit"
 
 required_apps = ["erpnext", "hrms"]
 
-fixtures = [
-	{"doctype": "Workspace", "filters": [["Workspace", "module", "=", "Sustainability Manager"]]},
-]
+# Workspace is loaded from the standard workspace/ folder during install/migrate;
+# keeping it as a fixture caused stale exports to overwrite live updates.
+fixtures = []
 
 # Each item in the list will be shown as an app in the apps page
 add_to_apps_screen = [
@@ -29,7 +29,7 @@ add_to_apps_screen = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/sustainability_manager/css/sustainability_manager.css"
-# app_include_js = "/assets/sustainability_manager/js/sustainability_manager.js"
+app_include_js = "/assets/sustainability_manager/js/sm_form_helpers.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/sustainability_manager/css/sustainability_manager.css"

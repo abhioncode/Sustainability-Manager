@@ -90,7 +90,7 @@
   {
    "fieldname": "meter_section",
    "fieldtype": "Section Break",
-   "label": "Source & Meter"
+   "label": "Energy Source"
   },
   {
    "fieldname": "energy_source",
@@ -112,7 +112,7 @@
   {
    "fieldname": "is_sub_metered",
    "fieldtype": "Check",
-   "label": "Sub-Metered (Advanced Metering)"
+   "label": "Sub-Metered"
   },
   {
    "fieldname": "invoice_reference",
@@ -147,9 +147,9 @@
   {
    "fieldname": "consumption_kwh",
    "fieldtype": "Float",
-   "label": "Consumption (kWh equivalent)",
+   "label": "kWh equivalent",
    "read_only": 1,
-   "description": "Normalized to kWh for LEED calculations"
+   "description": "Auto-converted to kWh from your unit"
   },
   {
    "fieldname": "cost",
@@ -160,13 +160,14 @@
   {
    "fieldname": "renewable_section",
    "fieldtype": "Section Break",
-   "label": "Renewable Energy (EA Credits)"
+   "label": "Renewable Energy",
+   "collapsible": 1
   },
   {
    "fieldname": "renewable_percentage",
    "fieldtype": "Float",
-   "label": "Renewable Energy %",
-   "description": "% of this consumption from renewable sources",
+   "label": "Renewable %",
+   "description": "Share of this consumption from renewable sources",
    "default": "0"
   },
   {
@@ -182,24 +183,25 @@
   {
    "fieldname": "green_power_contract",
    "fieldtype": "Check",
-   "label": "Covered by Green Power Contract / REC"
+   "label": "Covered by Green Power / REC contract"
   },
   {
    "fieldname": "demand_response_event",
    "fieldtype": "Check",
-   "label": "Includes Demand Response Event Data"
+   "label": "Includes demand response event"
   },
   {
    "fieldname": "calculated_section",
    "fieldtype": "Section Break",
-   "label": "Calculated Metrics"
+   "label": "Advanced Metrics",
+   "collapsible": 1
   },
   {
    "fieldname": "eui_contribution",
    "fieldtype": "Float",
-   "label": "EUI Contribution (kWh/m\u00b2)",
+   "label": "Energy Intensity (kWh/m\u00b2)",
    "read_only": 1,
-   "description": "This record's contribution to Energy Use Intensity"
+   "description": "How much this entry adds to your building's Energy Use Intensity"
   },
   {
    "fieldname": "notes_section",
@@ -215,7 +217,7 @@
  "idx": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-05 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Energy Consumption",

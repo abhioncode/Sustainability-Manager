@@ -138,14 +138,19 @@
   {
    "fieldname": "data_section",
    "fieldtype": "Section Break",
-   "label": "Assessment Data"
+   "label": "Assessment Data",
+   "hidden": 1
   },
   {
    "fieldname": "assessment_data",
    "fieldtype": "Code",
    "label": "Assessment Data (JSON)",
    "options": "JSON",
-   "description": "Structured data for this credit — managed by the category page"
+   "description": "Structured data for this credit — managed by the category page",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "report_hide": 1
   },
   {
    "fieldname": "evidence_section",
@@ -160,7 +165,7 @@
  ],
  "idx": 0,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-04 21:20:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Sustainability Credit",

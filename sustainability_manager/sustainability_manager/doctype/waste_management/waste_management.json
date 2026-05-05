@@ -97,7 +97,7 @@
   {
    "fieldname": "disposition",
    "fieldtype": "Select",
-   "label": "Disposition",
+   "label": "What Happened to It",
    "options": "Landfill\nRecycled\nComposted\nIncinerated (Energy Recovery)\nDonated / Reused\nHazardous Disposal\nE-Waste Recycling",
    "reqd": 1,
    "in_list_view": 1
@@ -144,27 +144,29 @@
   {
    "fieldname": "quantity_kg",
    "fieldtype": "Float",
-   "label": "Quantity (kg equivalent)",
-   "read_only": 1
+   "label": "kg equivalent",
+   "read_only": 1,
+   "description": "Auto-converted to kg from your unit"
   },
   {
    "fieldname": "is_diverted",
    "fieldtype": "Check",
-   "label": "Diverted from Landfill",
+   "label": "Diverted from landfill",
    "read_only": 1,
-   "description": "Auto-set based on disposition"
+   "description": "Auto-set: anything not sent to landfill counts as diverted"
   },
   {
    "fieldname": "calculated_section",
    "fieldtype": "Section Break",
-   "label": "Calculated Metrics"
+   "label": "Advanced Metrics",
+   "collapsible": 1
   },
   {
    "fieldname": "diversion_rate",
    "fieldtype": "Percent",
-   "label": "Diversion Rate (this record)",
+   "label": "Diversion Rate",
    "read_only": 1,
-   "description": "100% if diverted, 0% if landfill"
+   "description": "100% if diverted from landfill, 0% if sent to landfill"
   },
   {
    "fieldname": "notes_section",
@@ -180,7 +182,7 @@
  "idx": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-05 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Waste Management",

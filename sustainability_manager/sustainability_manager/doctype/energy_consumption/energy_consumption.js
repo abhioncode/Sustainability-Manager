@@ -4,6 +4,13 @@
 frappe.ui.form.on("Energy Consumption", {
 	refresh(frm) {
 		frm.trigger("set_renewable_fields");
+		window.sm.apply_settings_to_form(frm, {
+			source_field: "energy_data_source",
+			source_doctype_field: "invoice_reference",
+			sub_meter_field: "is_sub_metered",
+			renewable_section: "renewable_section",
+			demand_response_field: "demand_response_event",
+		});
 	},
 
 	energy_source(frm) {
@@ -24,12 +31,15 @@ frappe.ui.form.on("Energy Consumption", {
 
 	set_renewable_fields(frm) {
 		const show = (frm.doc.energy_source || "").includes("Electricity");
-		frm.toggle_display(["renewable_percentage", "renewable_kwh", "green_power_contract", "demand_response_event"], show);
+		frm.toggle_display(
+			["renewable_percentage", "renewable_kwh", "green_power_contract", "demand_response_event"],
+			show,
+		);
 	},
 
 	calc_renewable(frm) {
 		const pct = frm.doc.renewable_percentage || 0;
 		const kwh = frm.doc.consumption_kwh || 0;
 		frm.set_value("renewable_kwh", kwh * pct / 100);
-	}
+	},
 });

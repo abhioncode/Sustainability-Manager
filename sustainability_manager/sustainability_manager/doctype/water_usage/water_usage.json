@@ -84,7 +84,7 @@
   {
    "fieldname": "source_section",
    "fieldtype": "Section Break",
-   "label": "Water Source & Category"
+   "label": "Water Source"
   },
   {
    "fieldname": "water_type",
@@ -97,7 +97,7 @@
   {
    "fieldname": "usage_category",
    "fieldtype": "Select",
-   "label": "Usage Category",
+   "label": "Used For",
    "options": "Indoor - Plumbing / Fixtures\nIndoor - Process\nOutdoor - Irrigation\nCooling Tower\nOther",
    "reqd": 1,
    "in_list_view": 1
@@ -144,9 +144,9 @@
   {
    "fieldname": "consumption_liters",
    "fieldtype": "Float",
-   "label": "Consumption (Liters equivalent)",
+   "label": "Liters equivalent",
    "read_only": 1,
-   "description": "Normalized to liters for LEED calculations"
+   "description": "Auto-converted to liters from your unit"
   },
   {
    "fieldname": "cost",
@@ -157,14 +157,15 @@
   {
    "fieldname": "calculated_section",
    "fieldtype": "Section Break",
-   "label": "Calculated Metrics"
+   "label": "Advanced Metrics",
+   "collapsible": 1
   },
   {
    "fieldname": "wui_contribution",
    "fieldtype": "Float",
-   "label": "WUI Contribution (L/m\u00b2)",
+   "label": "Water Intensity (L/m\u00b2)",
    "read_only": 1,
-   "description": "This record's contribution to Water Use Intensity"
+   "description": "How much this entry adds to your building's Water Use Intensity"
   },
   {
    "fieldname": "notes_section",
@@ -180,7 +181,7 @@
  "idx": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-04-04 00:00:00",
+ "modified": "2026-05-05 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Sustainability Manager",
  "name": "Water Usage",
