@@ -67,12 +67,66 @@ def get_scorecard(location=None, year=None):
 	rp = _score_regional_priority(settings)
 	result["categories"]["RP"] = rp
 
+	# --- Merge manually-entered Sustainability Credit records into the scorecard ---
+	_merge_manual_credits(result["categories"], location)
+
 	# Totals
 	total = sum(c["points_achieved"] for c in result["categories"].values())
 	result["total_points_achieved"] = total
 	result["certification_level"] = _get_certification_level(total)
 
 	return result
+
+
+def _merge_manual_credits(categories, location):
+	"""
+	Pulls Sustainability Credit records (entered via the LEED Credit Detail page)
+	and adds them on top of the auto-calculated category scores. Each credit's
+	category label looks like "EA - Energy & Atmosphere"; the leading code maps
+	to the 2-3 letter category key used in the scorecard.
+	"""
+	if not location:
+		return
+
+	rows = frappe.get_all(
+		"Sustainability Credit",
+		filters={"location": location},
+		fields=[
+			"category", "credit_code", "credit_name",
+			"points_possible", "points_achieved", "status",
+			"is_prerequisite", "prerequisite_met",
+		],
+	)
+
+	for r in rows:
+		short_code = (r.category or "").split(" - ", 1)[0].strip()
+		if short_code not in categories:
+			continue
+		cat = categories[short_code]
+
+		if r.is_prerequisite:
+			cat["credits"].append({
+				"name": f"{r.credit_code}: {r.credit_name}",
+				"max_points": 0,
+				"points": 0,
+				"detail": "Met" if r.prerequisite_met else "Not met",
+				"status": "prerequisite",
+			})
+			continue
+
+		pts = r.points_achieved or 0
+		max_pts = r.points_possible or 0
+		cat["points_achieved"] = min(
+			cat["points_achieved"] + pts,
+			cat["points_possible"],
+		)
+		cat["credits"].append({
+			"name": f"{r.credit_code}: {r.credit_name}",
+			"max_points": max_pts,
+			"points": pts,
+			"detail": f"Manually entered ({r.status})",
+			"status": _credit_status(pts, max_pts),
+		})
 
 
 # ─────────────────────────────────────────────
